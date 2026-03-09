@@ -1,0 +1,141 @@
+body{
+  background:#f7f9fc;
+  font-family:Montserrat, sans-serif;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  height:100vh;
+  margin:0;
+}
+
+/* мягкое появление карточки */
+.success-wrapper{
+  background:#fff;
+  padding:40px;
+  border-radius:16px;
+  box-shadow:0 10px 25px rgba(0,0,0,0.08);
+  text-align:center;
+  opacity:0;
+  transform:translateY(8px);
+  animation:cardIn .5s ease forwards;
+}
+
+@keyframes cardIn{
+  to{opacity:1;transform:translateY(0)}
+}
+
+.success-icon{
+  width:110px;
+  height:110px;
+  margin:0 auto 20px;
+}
+
+svg{
+  width:100%;
+  height:100%;
+}
+
+/* === КРУГ === */
+.circle{
+  fill:none;
+  stroke:#000;
+  stroke-width:3.2;
+  stroke-linecap:round;
+  stroke-dasharray:151;
+  stroke-dashoffset:151;
+  transform:rotate(-90deg);
+  transform-origin:50% 50%;
+}
+
+/* левая половина */
+.circle.left{
+  animation:drawLeft .9s ease forwards;
+}
+
+/* правая половина */
+.circle.right{
+  animation:drawRight .9s ease forwards;
+}
+
+@keyframes drawLeft{
+  from{stroke-dashoffset:151}
+  to{stroke-dashoffset:0}
+}
+
+@keyframes drawRight{
+  from{stroke-dashoffset:-151}
+  to{stroke-dashoffset:0}
+}
+
+/* === ГАЛОЧКА === */
+.check{
+  fill:none;
+  stroke:#000;
+  stroke-width:3.2;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+
+  stroke-dasharray:34;
+  stroke-dashoffset:34;
+
+  animation:
+    drawCheck .45s ease-in-out forwards,
+    checkBounce .35s ease .3s;
+}
+
+@keyframes drawCheck{
+  0% {
+    stroke-dashoffset: 34;
+  }
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes checkBounce{
+  0% {transform:translateY(0)}
+  40% {transform:translateY(-6px)}
+  100% {transform:translateY(0)}
+}
+
+/* === КАПЕЛЬКИ === */
+.spark{
+  fill:#000;
+  opacity:0;
+}
+
+/* три разные траектории */
+.s1{
+  animation:spark1 0.5s ease forwards 0.4s;
+}
+.s2{
+  animation:spark2 0.5s ease forwards 0.5s;
+}
+.s3{
+  animation:spark3 0.5s ease forwards 0.45s;
+}
+
+@keyframes spark1{
+  0%{opacity:1; transform:translate(0,0)}
+  100%{opacity:0; transform:translate(-10px,-12px)}
+}
+@keyframes spark2{
+  0%{opacity:1; transform:translate(0,0)}
+  100%{opacity:0; transform:translate(0,-14px)}
+}
+@keyframes spark3{
+  0%{opacity:1; transform:translate(0,0)}
+  100%{opacity:0; transform:translate(11px,-10px)}
+}
+
+/* текст */
+.success-title{
+  font-size:28px;
+  margin:15px 0 8px;
+  color:#111;
+}
+
+.success-wrapper p{
+  margin:4px 0;
+  color:#666;
+}

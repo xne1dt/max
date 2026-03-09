@@ -1,0 +1,251 @@
+/* --- Переменные и сброс --- */
+:root {
+    --bg-color: #f7f9fc;
+    --card-bg: rgba(255, 255, 255, 0.95);
+    --text-main: #1a1f36;
+    --text-muted: #697386;
+    --border-color: #e6e8eb;
+    --border-focus: #000000;
+    --accent: #000000;
+    --inter: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: var(--bg-color);
+    background-image: 
+        radial-gradient(at 0% 0%, hsla(210, 100%, 95%, 1) 0px, transparent 50%),
+        radial-gradient(at 100% 100%, hsla(240, 100%, 95%, 1) 0px, transparent 50%);
+    font-family: var(--inter);
+    color: var(--text-main);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+/* --- Главный контейнер --- */
+.checkout-wrapper {
+    background: var(--card-bg);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    border-radius: 24px;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.04);
+    width: 100%;
+    max-width: 960px;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    animation: fadeIn 0.6s ease-out;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* --- Боковая панель --- */
+.checkout-sidebar {
+    background: #ffffff;
+    padding: 40px;
+    display: flex;
+    flex-direction: column;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.top-nav .back-button {
+    text-decoration: none;
+    color: var(--text-muted);
+    font-weight: 500;
+    font-size: 0.9rem;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 40px;
+}
+
+.product-header { display: flex; align-items: center; gap: 16px; margin-bottom: 20px; }
+.product-icon { width: 48px; height: 48px; background: #f3f4f6; border-radius: 12px; display: flex; align-items: center; justify-content: center; color: var(--text-main); }
+.product-name { font-size: 1.4rem; font-weight: 700; }
+.price-display { font-size: 3rem; font-weight: 700; display: flex; align-items: flex-start; gap: 4px; }
+.price-display .currency { font-size: 1.5rem; margin-top: 8px; color: var(--text-muted); }
+
+/* --- ПРЕВЬЮ КАРТЫ --- */
+.card-preview {
+    margin-top: 25px;
+    width: 100%;
+    max-width: 340px;
+    aspect-ratio: 1.586;
+    background: linear-gradient(135deg, #222 0%, #000 100%);
+    border-radius: 16px;
+    padding: 25px;
+    color: white;
+    position: relative;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    display: flex;
+    flex-direction: column;
+}
+
+.card-top-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.card-chip { width: 40px; }
+.card-brand { font-size: 1.8rem; }
+
+.card-number { 
+    font-size: 1.25rem; 
+    font-family: 'Courier New', monospace; 
+    letter-spacing: 2px; 
+    margin-top: 10px;
+    margin-bottom: 10px;
+}
+
+.card-mid-info {
+    flex-grow: 1;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.info-item .label { 
+    color: rgba(255,255,255,0.4); 
+    font-size: 0.55rem; 
+    text-transform: uppercase; 
+    margin-bottom: 2px; 
+    display: block; 
+}
+.info-item .value { font-size: 0.75rem; font-weight: 600; letter-spacing: 1px; }
+.text-right { text-align: right; }
+
+/* --- Основная форма --- */
+.checkout-main { padding: 40px; flex: 1; }
+.form-section { margin-bottom: 32px; }
+.form-section h2 { font-size: 1.05rem; font-weight: 600; margin-bottom: 16px; }
+
+.standard-input {
+    width: 100%;
+    padding: 14px 16px;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    font-size: 1rem;
+    transition: all 0.2s ease;
+}
+.standard-input:focus { outline: none; border-color: var(--border-focus); box-shadow: 0 0 0 3px rgba(0,0,0,0.05); }
+
+/* --- Группировка полей --- */
+.fieldset-group {
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    background: #fff;
+    overflow: hidden;
+}
+
+.fieldset-row { display: flex; border-bottom: 1px solid var(--border-color); }
+.fieldset-row:last-child { border-bottom: none; }
+
+.input-wrapper { flex: 1; position: relative; background: #fff; display: flex; align-items: center; }
+.input-wrapper input {
+    width: 100%;
+    padding: 14px 16px;
+    border: none;
+    outline: none;
+    font-size: 1rem;
+    font-family: inherit;
+    background: transparent;
+    white-space: nowrap;
+}
+
+.input-icon { padding-left: 16px; color: var(--text-muted); }
+/* Иконка справа (CVC) */
+.input-icon-right {
+    position: absolute;       /* чтобы быть поверх input */
+    right: 16px;              /* отступ от правого края */
+    color: var(--text-muted); /* серый цвет */
+    font-size: 1rem;          /* размер иконки */
+    pointer-events: none;     /* чтобы клики проходили на input */
+}
+.card-number-wrapper input { padding-left: 28px; }
+
+/* Разделитель между MM/YY и CVC */
+.split-row .input-wrapper:first-child { border-right: 1px solid var(--border-color); }
+.card-icons { position: absolute; right: 16px; display: flex; gap: 8px; color: var(--text-muted); font-size: 1.2rem; }
+
+/* --- Кнопка и прочее --- */
+.form-row { display: flex; gap: 16px; }
+.form-group.half { flex: 1; }
+.btn-submit {
+    width: 100%; background: var(--accent); color: #fff; padding: 18px; border-radius: 8px; border: none; font-size: 1.1rem; font-weight: 600; cursor: pointer; display: flex; justify-content: center; align-items: center; gap: 12px; transition: 0.2s;
+}
+.btn-submit:hover { opacity: 0.9; }
+
+.secure-badge { text-align: center; font-size: 0.8rem; color: var(--text-muted); margin-top: 24px; }
+
+/* Адаптивность */
+@media (max-width: 767px) {
+    .checkout-wrapper { margin: 10px; }
+    .checkout-sidebar, .checkout-main { padding: 30px 20px; }
+    .form-row { flex-direction: column; }
+    .card-icons { display: none; }
+}
+
+@media (min-width: 768px) {
+    .checkout-wrapper { flex-direction: row; }
+    .checkout-sidebar { width: 42%; border-right: 1px solid var(--border-color); border-bottom: none; }
+    .checkout-main { width: 58%; }
+}
+
+/* --- Contact (Email) --- */
+input.input-error-email {
+    background-color: rgba(255, 200, 200, 0.2); /* нежно-розовый фон */
+    transition: background-color 0.1s ease;    /* плавный переход */
+}
+
+/* --- Payment Method --- */
+/* Верхняя строка: номер карты */
+.fieldset-row .input-wrapper {
+    transition: background-color 0.1s ease;   /* плавный переход */
+}
+
+.fieldset-row.error .input-wrapper {
+    background-color: rgba(255, 200, 200, 0.2); /* фон при ошибке */
+}
+
+/* Нижняя строка: expiry + CVV */
+.fieldset-row.split-row.error .input-wrapper {
+    background-color: rgba(255, 200, 200, 0.2); 
+}
+
+/* Убираем фон у самого input, чтобы не перекрывало */
+.fieldset-row.error .input-wrapper input,
+.fieldset-row.split-row.error .input-wrapper input {
+    background-color: transparent;
+}
+
+/* --- Billing Details --- */
+.form-group.half.error input {
+    background-color: rgba(255, 200, 200, 0.2); /* светлый фон */
+    transition: background-color 0.1s ease;    /* плавный переход */
+}
+
+/* Иконка справа (CVC) */
+.input-icon-right {
+    position: absolute;       /* чтобы быть поверх input */
+    right: 16px;              /* отступ от правого края */
+    color: var(--text-muted); /* серый цвет */
+    font-size: 1rem;          /* размер иконки */
+    pointer-events: none;     /* чтобы клики проходили на input */
+}
+
+.order-summary .subtitle {
+    margin-top: 0;      /* поднимает текст */
+    margin-bottom: 25px; /* чуть пространства до следующего блока */
+}

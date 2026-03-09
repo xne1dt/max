@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Payment Successful</title>
+    <link rel="stylesheet" href="success.css">
+    <script src="pay.js" defer></script>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+   <div class="success-wrapper">
+  <div class="success-icon">
+    <svg viewBox="0 0 52 52">
+
+      <!-- круг разбит на 2 половины -->
+      <circle class="circle left" cx="26" cy="26" r="24"/>
+      <circle class="circle right" cx="26" cy="26" r="24"/>
+
+      <!-- галочка -->
+      <path class="check" d="M14 27 L22 35 L38 19"/>
+
+      <!-- капельки -->
+      <circle class="spark s1" cx="26" cy="26" r="1.6"/>
+      <circle class="spark s2" cx="26" cy="26" r="1.6"/>
+      <circle class="spark s3" cx="26" cy="26" r="1.6"/>
+
+    </svg>
+  </div>
+
+  <h1 class="success-title">Payment Successful!</h1>
+  <p>We have sent your tickets to your email!</p>
+  <p class="contact-info" id="user-email"></p>
+</div>
+    <script>
+        // Dynamically update email
+        const userEmail = localStorage.getItem("userEmail") || "example@example.com";
+        document.getElementById("user-email").textContent = userEmail;
+    </script>
+</body>
+</html>

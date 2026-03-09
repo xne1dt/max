@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Выбор билетов - Max Korzh</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="choose.css">
+    <script src="choose.js" defer></script>
+</head>
+<body>
+    <div class="card">
+        <header class="top-nav">
+            <a href="../index.html" style="text-decoration: none; color: inherit">
+                <i class="fa-solid fa-chevron-left" style="cursor: pointer"></i>
+            </a>
+        </header>
+
+        <section class="hero">
+            <img src="arena-harry-styles-27-06-2023_1920.5f9a26ea.png" alt="Max Korzh concert">
+            <div class="hero-text">
+                <h1>MAX KORZH</h1>
+                <p>Doors 16:00 / Show 18:00</p>
+            </div>
+        </section>
+
+        <main class="content">
+            <div class="timeline-container">
+                <div class="sidebar-line">
+                    <div class="line"></div>
+                    <span class="dot d1"></span>
+                    <span class="dot d2"></span>
+                    <span class="dot d3"></span>
+                </div>
+                <div class="details-content">
+                    <div class="date-block">
+                        <div class="day">26</div>
+                        <div class="time-meta">
+                            <div class="time">6:00 PM</div>
+                            <div class="month">June 2026</div>
+                        </div>
+                    </div>
+                    <div class="info-list">
+                        <div class="item">
+                            <i class="fa-solid fa-location-dot"></i>
+                            <div class="txt">
+                                <strong>Merkur Spiel-Arena</strong>
+                                <span>Arena-Straße 1, 40474 Düsseldorf</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="ticket-selection">
+                <div class="ticket-type">
+                    <h3>Dance Floor</h3>
+                    <p>€117</p>
+                    <div class="quantity-control">
+                        <button class="btn-minus" onclick="decreaseQuantity('df')">-</button>
+                        <span id="df-quantity" class="quantity">0</span>
+                        <button class="btn-plus" onclick="increaseQuantity('df')">+</button>
+                    </div>
+                    <p class="availability">Available: 6</p>
+                </div>
+                <div class="ticket-type">
+                    <h3>Fun Zone</h3>
+                    <p>€123</p>
+                    <div class="quantity-control">
+                        <button class="btn-minus" onclick="decreaseQuantity('fz')">-</button>
+                        <span id="fz-quantity" class="quantity">0</span>
+                        <button class="btn-plus" onclick="increaseQuantity('fz')">+</button>
+                    </div>
+                    <p class="availability">Available: 4</p>
+                </div>
+                <div class="ticket-type">
+                    <h3>Stands</h3>
+                    <p class="unavailable">Unavailable</p>
+                    <div class="quantity-control">
+                        <p class="sold-out">Sold out</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="total-amount">
+                <p>Total: €<span id="total">0</span></p>
+            </div>
+
+            <div class="button-wrapper">
+                <button class="btn-main" id="proceed-to-payment" onclick="proceedToPayment()">Continue to Payment</button>
+            </div>
+        </main>
+    </div>
+</body>
+</html>

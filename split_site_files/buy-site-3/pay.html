@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Max Korzh Tickets - Secure Checkout</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="pay.css">
+</head>
+<body>
+    <div class="checkout-wrapper">
+        
+        <aside class="checkout-sidebar">
+            <nav class="top-nav">
+                <a href="../buy-site/buy.html" class="back-button">
+                    <i class="fa-solid fa-arrow-left"></i>
+                    <span>Back</span>
+                </a>
+            </nav>
+
+            <div class="order-summary">
+                <p class="subtitle">Buy Ticket</p>
+                <div class="product-header">
+                    <div class="product-icon">
+                        <i class="fa-solid fa-ticket"></i>
+                    </div>
+                    <h1 class="product-name">Max Korzh - Live Concert</h1>
+                </div>
+                
+                <div class="price-display">
+                    <span class="currency">€</span>
+                    <span class="amount">100.00</span>
+                </div>
+            </div>
+
+            <div class="card-preview">
+                <div class="card-top-row">
+                    <div class="card-chip">
+                        <svg viewBox="0 0 40 30" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <rect width="40" height="30" rx="4" fill="#E5C158"/>
+                            <path d="M10 0V30M30 0V30M0 10H40M0 20H40" stroke="#C29D33" stroke-width="1.5"/>
+                        </svg>
+                    </div>
+                    <div class="card-brand"><i class="fa-brands fa-cc-visa"></i></div>
+                </div>
+                
+                <div class="card-number" id="preview-number">1234 1234 1234 1234</div>
+                
+                <div class="card-mid-info">
+                    <div class="info-item">
+                        <span class="label">Cardholder</span>
+                        <div class="value" id="preview-name">JOHN DOE</div>
+                    </div>
+                    <div class="info-item text-right">
+                        <span class="label">Expires</span>
+                        <div class="value" id="preview-expiry">MM/YY</div>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <main class="checkout-main">
+            <form id="payment-form" novalidate>
+                
+                <div class="form-section">
+                    <h2>Contact information</h2>
+                    <div class="form-group">
+                        <input type="email" id="email" class="standard-input" placeholder="Email address" required>
+                        <span class="helper-text">We'll send your receipt and your tickets here.</span>
+                    </div>
+                </div>
+
+                <div class="form-section-1">
+                    <h2>Payment method</h2>
+                    <div class="fieldset-group">
+                        <div class="fieldset-row">
+                            <div class="input-wrapper card-number-wrapper">
+                                <i class="fa-regular fa-credit-card input-icon"></i>
+                                <input type="text" id="card-number" placeholder="Card number" maxlength="19" required>
+                                <div class="card-icons">
+                                    <i class="fa-brands fa-cc-visa"></i>
+                                    <i class="fa-brands fa-cc-mastercard"></i>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="fieldset-row split-row">
+                            <div class="input-wrapper">
+                                <input type="text" id="expiry-date" placeholder="MM / YY" maxlength="5" required>
+                            </div>
+                            <div class="input-wrapper">
+                                <input type="password" id="cvv" placeholder="CVC" maxlength="3" required>
+                                <i class="fa-regular fa-circle-question input-icon-right"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-section">
+                    <h2>Billing details</h2>
+                    <div class="form-row">
+                        <div class="form-group half">
+                            <input type="text" id="first-name" class="standard-input" placeholder="First name" required>
+                        </div>
+                        <div class="form-group half">
+                            <input type="text" id="last-name" class="standard-input" placeholder="Last name" required>
+                        </div>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn-submit">
+                    <i class="fa-solid fa-lock"></i>
+Pay <span class="currency">€</span> <span id="button-amount">100.00</span>
+                </button>
+
+                <div class="secure-badge">
+                    Secure payment processing &bull; Encrypted connection &bull; Trusted checkout
+                </div>
+            </form>
+        </main>
+    </div>
+    <script src="pay.js"></script>
+</body>
+</html>
